@@ -1,0 +1,92 @@
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Mini App de Inversión</title>
+    <!-- AQUÍ APRETA: Este script es el que conecta tu web con Telegram -->
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        body {
+            background-color: #1a1a1a;
+            color: #ffffff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+            padding: 20px;
+            margin: 0;
+        }
+        .balance-box {
+            background: linear-gradient(135deg, #2c3e50, #3498db);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+        .btn-accion {
+            background-color: #2ecc71;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: pointer;
+            width: 80%;
+            margin: 10px 0;
+            transition: 0.2s;
+        }
+        .btn-accion:active {
+            transform: scale(0.95);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Datos que jalan directo de Telegram -->
+    <h2>¡Hola, <span id="username">Usuario</span>!</h2>
+    <p>Bienvenido a tu panel de inversión pasiva.</p>
+
+    <!-- Caja de Balances -->
+    <div class="balance-box">
+        <h3>Tu Balance Total</h3>
+        <h1 id="balance">0.00 USDT</h1>
+        <p style="color: #2ecc71;">Generando: +0.0001 USDT / seg</p>
+    </div>
+
+    <!-- Los botones interactivos -->
+    <button class="btn-accion" onclick="invertir()">¡Comprar Minero (+ROI)!</button>
+    <button class="btn-accion" style="background-color: #e74c3c;" onclick="retirar()">Retirar Ganancias</button>
+
+    <script>
+        // Le decimos al código que despierte las funciones de Telegram
+        const tg = window.Telegram.WebApp;
+        tg.expand(); // Abre la app a pantalla completa automáticamente
+
+        // Agarramos el nombre real de la persona en Telegram y lo ponemos en la pantalla
+        if (tg.initDataUnsafe && tg.initDataUnsafe.user) {
+            document.getElementById('username').innerText = tg.initDataUnsafe.user.first_name;
+        }
+
+        // Lógica visual de prueba
+        let miSaldo = 0.00;
+        let velocidad = 0.00;
+
+        // Cada segundo que pasa, el saldo sube automáticamente en pantalla
+        setInterval(() => {
+            miSaldo += velocidad;
+            document.getElementById('balance').innerText = miSaldo.toFixed(4) + " USDT";
+        }, 1000);
+
+        function invertir() {
+            velocidad += 0.0005; // Le sube la velocidad de ganancia
+            tg.HapticFeedback.notificationOccurred('success'); // Hace vibrar el teléfono del usuario
+            alert("¡Inversión exitosa! Tu velocidad de minado ha aumentado.");
+        }
+
+        function retirar() {
+            alert("Función de retiro: Aquí se conectará tu pasarela cripto para enviarte los fondos.");
+        }
+    </script>
+</body>
+</html>
